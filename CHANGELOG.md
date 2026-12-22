@@ -15,3 +15,8 @@ All notable changes to Orbit Kit are documented here.
 
 - Orbit Core remains the framework implementation and owner of the `orbit` Python namespace.
   Orbit Kit coordinates installation and does not replace or duplicate Core.
+
+### Fixed
+
+- Updated the CI-provided setuptools version before dependency auditing so Python 3.11 does not
+  fail on the vulnerable version bundled with the hosted runner.
