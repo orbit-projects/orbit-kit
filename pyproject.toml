@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orbit-kit"
+version = "0.1.0a1"
+description = "Convenient combined installation of the Orbit framework, CLI, and server hosts."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Orbit Contributors" }]
+keywords = ["asgi", "cloud-native", "framework", "orchestration", "services", "cli"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = [
+  "orbit-core>=0.1.0a1,<0.2",
+  "orbit-cli>=0.1.0a1,<0.2",
+  "pydantic>=2.9,<3",
+  "gunicorn>=26.2,<27",
+  "uvicorn>=0.34,<1",
+  "uvicorn-worker>=0.4,<1",
+]
+
+[project.urls]
+Source = "https://github.com/orbit-projects/orbit-kit"
+Issues = "https://github.com/orbit-projects/orbit-kit/issues"
+Documentation = "https://github.com/orbit-projects/orbit-kit/tree/main/docs"
+Security = "https://github.com/orbit-projects/orbit-kit/security/policy"
+
+[project.optional-dependencies]
+test = ["orbit-testing[test]>=0.1.0a1,<0.2"]
+dev = [
+  "build>=1.2,<2",
+  "pip-audit>=2.10,<3",
+  "pytest>=9,<10",
+  "orbit-testing[test]>=0.1.0a1,<0.2",
+  "ruff>=0.8,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orbit_kit"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

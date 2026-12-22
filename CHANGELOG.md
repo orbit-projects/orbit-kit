@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to Orbit Kit are documented here.
+
+## [0.1.0a1] - Unreleased
+
+### Added
+
+- Added `orbit-kit` as a combined installation of `orbit-core`, `orbit-cli`, Pydantic, Uvicorn,
+  Gunicorn, and `uvicorn-worker`.
+- Added an optional `test` extra for application-level pytest fixtures from `orbit-testing`.
+- Documented package ownership, dependency compatibility, local development, and release checks.
+
+### Clarified
+
+- Orbit Core remains the framework implementation and owner of the `orbit` Python namespace.
+  Orbit Kit coordinates installation and does not replace or duplicate Core.
