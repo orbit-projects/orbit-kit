@@ -6,6 +6,8 @@ All notable changes to Orbit Kit are documented here.
 
 ### Added
 
+- Add a cross-repository ownership map, dependency direction, integration seams, compatibility
+  guidance, and representative composition paths.
 - Added `orbit-kit` as a combined installation of `orbit-core`, `orbit-cli`, Pydantic, Uvicorn,
   Gunicorn, and `uvicorn-worker`.
 - Added an optional `test` extra for application-level pytest fixtures from `orbit-testing`.

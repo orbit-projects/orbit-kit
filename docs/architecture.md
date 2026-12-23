@@ -2,7 +2,8 @@
 
 Orbit Kit is the combined installation entry point for a set of separately maintained Orbit
 distributions. It makes the normal installation convenient while preserving clear ownership of
-framework behavior.
+framework behavior. The complete repository ownership map and shared contract policy is in the
+[ecosystem architecture guide](ecosystem-architecture.md).
 
 ## Package ownership
 
