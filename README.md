@@ -92,7 +92,9 @@ orbit/
 ```
 
 The package boundary and release expectations are described in
-[the distribution architecture](docs/architecture.md) and [contribution guide](CONTRIBUTING.md).
+[the distribution architecture](docs/architecture.md),
+[ecosystem ownership map](docs/ecosystem-architecture.md), and
+[contribution guide](CONTRIBUTING.md).
 
 ## License
 
