@@ -39,6 +39,9 @@ included for supervised production hosting.
 Orbit Kit does not bundle provider integrations. Database drivers, brokers, cloud SDKs, identity
 providers, and telemetry exporters remain separately installed packages.
 
+Orbit Kit supports Python 3.11 through 3.14. The package is in alpha; review the
+[changelog](CHANGELOG.md) and the compatibility guidance for any optional packages when upgrading.
+
 ## Test an application
 
 Install the optional testing extra when writing application-level tests:

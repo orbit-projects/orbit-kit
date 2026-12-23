@@ -12,6 +12,7 @@ All notable changes to Orbit Kit are documented here.
   Gunicorn, and `uvicorn-worker`.
 - Added an optional `test` extra for application-level pytest fixtures from `orbit-testing`.
 - Documented package ownership, dependency compatibility, local development, and release checks.
+- Documented the supported Python 3.11–3.14 range.
 
 ### Clarified
 
