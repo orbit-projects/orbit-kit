@@ -6,6 +6,8 @@ All notable changes to Orbit Kit are documented here.
 
 ### Added
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
 - Add a cross-repository ownership map, dependency direction, integration seams, compatibility
   guidance, and representative composition paths.
 - Added `orbit-kit` as a combined installation of `orbit-core`, `orbit-cli`, Pydantic, Uvicorn,
