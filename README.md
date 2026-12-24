@@ -84,23 +84,10 @@ for lifecycle and transport limits.
 
 ## Development
 
-Orbit Kit owns only the combined installation metadata and its documentation. Make Core changes in
-`orbit-core`, CLI changes in `orbit-cli`, and application test helper changes in `orbit-testing`,
-following those repositories' contribution guides. For a local workspace, check out these packages
-as siblings of this repository:
-
-```text
-orbit/
-├── orbit-core/
-├── orbit-cli/
-├── orbit-testing/
-└── orbit-kit/
-```
-
-The package boundary and release expectations are described in
-[the distribution architecture](docs/architecture.md),
-[ecosystem ownership map](docs/ecosystem-architecture.md), and
-[contribution guide](CONTRIBUTING.md).
+See the [development and release guide](docs/development.md) for the local workspace setup,
+quality checks, bundle boundaries, and release evidence expected for this distribution. The
+package boundary is described in [the distribution architecture](docs/architecture.md) and
+[ecosystem ownership map](docs/ecosystem-architecture.md).
 
 ### Release readiness
 
