@@ -12,27 +12,10 @@ belongs to the bundle rather than a dependency package.
 
 ## Local development
 
-Use Python 3.11 through 3.14. From the workspace root, install the sibling packages in editable
-mode and install this project with its development tools:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-cli -e './orbit-testing[test]' -e './orbit-kit[dev]'
-```
-
-Run checks from the Orbit Kit directory:
-
-```bash
-python -m pytest
-python -m ruff check src tests
-python -m ruff format --check src tests scripts
-python -m build
-python scripts/check_package.py dist
-pip-audit --skip-editable
-```
-
-When changing dependency metadata, validate the built wheel and source distribution and check the
-resolved installation in a clean environment. Record package versions and commands in the change
-description. Do not report external package-index or hosted CI evidence unless it was actually run.
+Follow the [development and release guide](docs/development.md) for the supported Python versions,
+workspace setup, CI-equivalent checks, and package-index validation limits. Record package versions
+and commands in the change description. Do not report external package-index or hosted CI evidence
+unless it was actually run.
 
 ## Change expectations
 
