@@ -99,6 +99,26 @@ The package boundary and release expectations are described in
 [ecosystem ownership map](docs/ecosystem-architecture.md), and
 [contribution guide](CONTRIBUTING.md).
 
+### Release readiness
+
+Before publishing Orbit Kit, verify the exact bundle revision and its built artifacts:
+
+- Require hosted Python 3.11–3.14 CI, dependency audit, wheel/source builds, and package inspection
+  on the candidate commit. Inspect metadata and archive contents, including the `orbit` namespace,
+  license, supported Python range, and absence of workspace-only paths.
+- Resolve the declared Core and CLI version ranges together with Pydantic and server-host
+  dependencies. Test the built Kit distribution in a clean environment against the intended
+  published Core/CLI versions; editable sibling checkouts validate development composition, not
+  the published package-index resolution.
+- Exercise the default install and `test` extra separately. Confirm provider integrations remain
+  optional and that `orbit-testing` is not a default runtime dependency.
+- Check that the combined `orbit` command includes Core operations and CLI's interactive control
+  room, and that Core remains the implementation owner for framework runtime behavior. Preserve
+  the documented development versus supervised production host distinction.
+- Align version metadata, changelog, README compatibility claims, and release order with the Core
+  and CLI ranges. Report registry resolution and hosted evidence separately from local package
+  builds; do not imply a publication has occurred without registry evidence.
+
 ## License
 
 Orbit Kit is licensed under Apache-2.0. See [LICENSE](LICENSE).
