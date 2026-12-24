@@ -23,7 +23,7 @@ classifiers = [
 ]
 dependencies = [
   "orbit-core>=0.1.0a1,<0.2",
-  "orbit-cli>=0.1.0a1,<0.2",
+  "orbit-projects-cli>=0.1.0a1,<0.2",
   "pydantic>=2.9,<3",
   "gunicorn>=26.2,<27",
   "uvicorn>=0.34,<1",

@@ -21,7 +21,8 @@ that need the framework runtime without the interactive control room or producti
 
 ## Default dependency contract
 
-The default installation must declare compatible version ranges for `orbit-core` and `orbit-cli`,
+The default installation must declare compatible version ranges for `orbit-core` and
+`orbit-projects-cli` (the distribution built from the `orbit-cli` repository),
 plus the Pydantic model layer and both supported host stacks. This is an install-time bundle, not an
 API facade: consumers import framework objects from `orbit` and use the `orbit` console command
 provided by the installed CLI layer.
