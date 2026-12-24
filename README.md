@@ -6,7 +6,8 @@ types and configuration, server dependencies, and the interactive command line i
 dependency declaration.
 
 ```bash
-python -m pip install orbit-kit
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-core -e ./orbit-cli -e ./orbit-kit
 ```
 
 Orbit Kit is an umbrella distribution. The framework implementation remains in `orbit-core`; this
@@ -47,7 +48,9 @@ Orbit Kit supports Python 3.11 through 3.14. The package is in alpha; review the
 Install the optional testing extra when writing application-level tests:
 
 ```bash
-python -m pip install 'orbit-kit[test]'
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install \
+  -e ./orbit-core -e ./orbit-cli -e './orbit-kit[test]' -e './orbit-testing[test]'
 ```
 
 This installs `orbit-testing` with its pytest support. In your application's
