@@ -23,7 +23,7 @@ from zipfile import ZipFile
 
 _REQUIRED = {
     "orbit-core",
-    "orbit-cli",
+    "orbit-projects-cli",
     "pydantic",
     "uvicorn",
     "gunicorn",

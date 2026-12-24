@@ -22,16 +22,17 @@ runtime = Runtime(application)
 ```
 
 The `orbit` command combines Core's scriptable operations with the interactive control room from
-`orbit-cli`. Uvicorn is available for development hosting. Gunicorn and `uvicorn-worker` are
-included for supervised production hosting.
+the `orbit-projects-cli` distribution. Uvicorn is available for development hosting. Gunicorn and
+`uvicorn-worker` are included for supervised production hosting.
 
 ## What the default install includes
 
 - **Framework core and public types:** `orbit-core` owns application composition, lifecycle,
   dependency injection, runtime and ASGI behavior, Pydantic models, and the stable `orbit` import
   namespace.
-- **CLI:** `orbit-cli` layers its interactive operator control room over Core's command
-  registrations. Core remains independent of the Textual user interface.
+- **CLI:** the `orbit-projects-cli` distribution, built from the `orbit-cli` repository, layers
+  its interactive operator control room over Core's command registrations. Core remains
+  independent of the Textual user interface.
 - **Server dependencies:** Uvicorn, Gunicorn, and `uvicorn-worker` are direct default dependencies
   so both development and production hosts are available after installation.
 - **Pydantic:** declared directly by this distribution and used by Core for validated public

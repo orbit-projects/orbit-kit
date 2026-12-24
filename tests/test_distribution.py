@@ -36,7 +36,7 @@ def test_default_dependencies_include_core_cli_types_and_server_hosts() -> None:
     assert project["name"] == "orbit-kit"
     assert {
         "orbit-core",
-        "orbit-cli",
+        "orbit-projects-cli",
         "pydantic",
         "uvicorn",
         "gunicorn",
