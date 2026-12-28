@@ -22,8 +22,8 @@ from pathlib import Path
 _ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_default_dependencies_include_core_cli_types_and_server_hosts() -> None:
-    """One Orbit Kit install supplies the requested foundational distributions and hosts."""
+def test_default_dependencies_include_core_cli_types_and_platform_safe_hosts() -> None:
+    """One Orbit Kit install supplies hosts with platform-safe Gunicorn markers."""
     with (_ROOT / "pyproject.toml").open("rb") as manifest_file:
         manifest = tomllib.load(manifest_file)
 
@@ -42,6 +42,14 @@ def test_default_dependencies_include_core_cli_types_and_server_hosts() -> None:
         "gunicorn",
         "uvicorn-worker",
     } <= names
+    assert any(
+        requirement.startswith("gunicorn>=") and "sys_platform != 'win32'" in requirement
+        for requirement in project["dependencies"]
+    )
+    assert any(
+        requirement.startswith("uvicorn-worker>=") and "sys_platform != 'win32'" in requirement
+        for requirement in project["dependencies"]
+    )
 
 
 def test_kit_wheel_does_not_duplicate_core_or_cli_modules() -> None:
