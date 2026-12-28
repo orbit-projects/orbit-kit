@@ -17,6 +17,10 @@ All notable changes to Orbit Kit are documented here.
 - Documented package ownership, dependency compatibility, local development, and release checks.
 - Documented the supported Python 3.11–3.14 range.
 
+### Fixed
+
+- Omit the POSIX-only Gunicorn host dependencies from native Windows installations.
+
 ### Clarified
 
 - Orbit Core remains the framework implementation and owner of the `orbit` Python namespace.

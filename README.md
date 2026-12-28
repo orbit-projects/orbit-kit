@@ -23,7 +23,8 @@ runtime = Runtime(application)
 
 The `orbit` command combines Core's scriptable operations with the interactive control room from
 the `orbit-projects-cli` distribution. Uvicorn is available for development hosting. Gunicorn and
-`uvicorn-worker` are included for supervised production hosting.
+`uvicorn-worker` are included for supervised production hosting on POSIX systems. Gunicorn does not
+support native Windows; use Uvicorn there or run the production host in WSL or a Linux container.
 
 ## What the default install includes
 
@@ -33,8 +34,9 @@ the `orbit-projects-cli` distribution. Uvicorn is available for development host
 - **CLI:** the `orbit-projects-cli` distribution, built from the `orbit-cli` repository, layers
   its interactive operator control room over Core's command registrations. Core remains
   independent of the Textual user interface.
-- **Server dependencies:** Uvicorn, Gunicorn, and `uvicorn-worker` are direct default dependencies
-  so both development and production hosts are available after installation.
+- **Server dependencies:** Uvicorn is a default dependency. Gunicorn and `uvicorn-worker` are
+  default dependencies on POSIX systems for supervised production hosting; they are omitted on
+  native Windows.
 - **Pydantic:** declared directly by this distribution and used by Core for validated public
   configuration, state, and domain-neutral framework models.
 

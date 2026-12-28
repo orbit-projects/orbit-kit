@@ -23,9 +23,10 @@ that need the framework runtime without the interactive control room or producti
 
 The default installation must declare compatible version ranges for `orbit-core` and
 `orbit-projects-cli` (the distribution built from the `orbit-cli` repository),
-plus the Pydantic model layer and both supported host stacks. This is an install-time bundle, not an
-API facade: consumers import framework objects from `orbit` and use the `orbit` console command
-provided by the installed CLI layer.
+plus the Pydantic model layer and supported host dependencies. Uvicorn is available on supported
+platforms; Gunicorn and `uvicorn-worker` are conditional on not running native Windows. This is an
+install-time bundle, not an API facade. Consumers import framework objects from `orbit` and use
+the `orbit` console command provided by the installed CLI layer.
 
 The release versions of Orbit Kit, Core, and CLI must be coordinated. Before publishing a Kit
 release, maintainers verify that every declared minimum version exists on the configured package
@@ -62,8 +63,8 @@ application installation
     ├── orbit-core ── Pydantic
     ├── orbit-cli ─── orbit-core + Textual/CLI dependencies
     ├── Uvicorn
-    ├── Gunicorn
-    ├── uvicorn-worker
+    ├── Gunicorn (POSIX)
+    ├── uvicorn-worker (POSIX)
     └── optional orbit-testing[test] via orbit-kit[test]
 ```
 
@@ -80,8 +81,9 @@ Add provider packages separately when an example or application needs them.
 
 Before release, validate the package metadata, build a wheel and source distribution, inspect that
 the wheel contains only the distribution marker and metadata, and install the wheel in a clean
-environment. The clean-environment check must verify that Core, CLI, Pydantic, Uvicorn, Gunicorn,
-and `uvicorn-worker` resolve, that `import orbit` comes from `orbit-core`, and that `orbit --help`
+environment. The clean-environment check must verify that Core, CLI, Pydantic, and Uvicorn resolve
+on supported platforms; verify Gunicorn and `uvicorn-worker` on POSIX; verify they are omitted on
+native Windows; check that `import orbit` comes from `orbit-core`, and that `orbit --help`
 exposes Core commands with the interactive no-command behavior from `orbit-cli`.
 
 Package metadata checks cannot prove hosted package availability. Record the exact package-index
