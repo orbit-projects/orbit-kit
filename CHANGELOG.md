@@ -6,6 +6,7 @@ All notable changes to Orbit Kit are documented here.
 
 ### Added
 
+- Remove sibling-checkout setup commands from public installation and development guides.
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
 - Add a cross-repository ownership map, dependency direction, integration seams, compatibility

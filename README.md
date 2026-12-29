@@ -5,10 +5,7 @@ existing Orbit packages together so an application gets the framework core, its 
 types and configuration, server dependencies, and the interactive command line interface with one
 dependency declaration.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-core -e ./orbit-cli -e ./orbit-kit
-```
+Install Orbit Kit from the package sources configured for your application.
 
 Orbit Kit is an umbrella distribution. The framework implementation remains in `orbit-core`; this
 repository does not copy or replace Core's source. Applications continue to import `orbit`:
@@ -51,9 +48,7 @@ Orbit Kit supports Python 3.11 through 3.14. The package is in alpha; review the
 Install the optional testing extra when writing application-level tests:
 
 ```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install \
-  -e ./orbit-core -e ./orbit-cli -e './orbit-kit[test]' -e './orbit-testing[test]'
+python -m pip install 'orbit-kit[test]'
 ```
 
 This installs `orbit-testing` with its pytest support. In your application's
@@ -87,7 +82,7 @@ for lifecycle and transport limits.
 
 ## Development
 
-See the [development and release guide](docs/development.md) for the local workspace setup,
+See the [development and release guide](docs/development.md) for local setup,
 quality checks, bundle boundaries, and release evidence expected for this distribution. The
 package boundary is described in [the distribution architecture](docs/architecture.md) and
 [ecosystem ownership map](docs/ecosystem-architecture.md).
@@ -98,11 +93,10 @@ Before publishing Orbit Kit, verify the exact bundle revision and its built arti
 
 - Require hosted Python 3.11–3.14 CI, dependency audit, wheel/source builds, and package inspection
   on the candidate commit. Inspect metadata and archive contents, including the `orbit` namespace,
-  license, supported Python range, and absence of workspace-only paths.
+  license, supported Python range, and absence of local editable paths.
 - Resolve the declared Core and CLI version ranges together with Pydantic and server-host
   dependencies. Test the built Kit distribution in a clean environment against the intended
-  published Core/CLI versions; editable sibling checkouts validate development composition, not
-  the published package-index resolution.
+  Core/CLI dependencies from the package sources configured for release.
 - Exercise the default install and `test` extra separately. Confirm provider integrations remain
   optional and that `orbit-testing` is not a default runtime dependency.
 - Check that the combined `orbit` command includes Core operations and CLI's interactive control

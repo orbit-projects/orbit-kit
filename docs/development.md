@@ -7,12 +7,13 @@ ownership or dependency ranges.
 
 ## Local setup
 
-Orbit Kit supports CPython 3.11 through 3.14. From the workspace root, install the sibling
-packages and Kit development dependencies:
+Orbit Kit supports CPython 3.11 through 3.14. Make Core, CLI, and the optional testing helpers
+available from the package sources configured for development, then install Kit's development
+dependencies:
 
 ```bash
 python -m pip install --upgrade 'setuptools>=84.1.0,<85'
-python -m pip install -e ./orbit-core -e ./orbit-cli -e './orbit-testing[test]' -e './orbit-kit[dev]'
+python -m pip install -e '.[dev]'
 ```
 
 From the `orbit-kit` directory, run the same quality and package checks used by CI:
@@ -27,8 +28,8 @@ pip-audit --skip-editable --progress-spinner off
 ```
 
 CI also installs the built wheel and source archive into separate targets and imports `orbit_kit`
-from outside the checkout. The archive checks validate package metadata and ownership boundaries;
-they do not prove that a published package index has the intended Core and CLI versions.
+from outside the project directory. The archive checks validate package metadata and ownership
+boundaries; they do not validate dependency resolution against release sources.
 
 ## Bundle changes
 
@@ -37,9 +38,8 @@ they do not prove that a published package index has the intended Core and CLI v
   `orbit-testing`; it must not become a runtime dependency.
 - Keep Core and CLI implementation modules in their owning distributions. Kit provides the
   combined installation experience rather than another runtime or command implementation.
-- When changing dependencies, test both the default bundle and optional test extra. Use sibling
-  editable installs for workspace development and distinguish that evidence from package-index
-  resolution.
+- When changing dependencies, check both the default bundle and optional test extra using package
+  sources configured for development.
 - Update the architecture guide when dependency ownership or release coordination changes.
 
 ## Release readiness
@@ -47,7 +47,6 @@ they do not prove that a published package index has the intended Core and CLI v
 Before publishing, require the hosted CPython 3.11–3.14 matrix on the exact candidate commit. It
 must pass packaging tests, Ruff, wheel and source builds, archive-content checks, isolated archive
 imports, and the dependency audit. Review the dated changelog, supported Python range, license, and
-Core/CLI dependency bounds. Resolve the intended published Core and CLI versions together with
-Pydantic and server-host dependencies in a clean environment; editable workspace installs do not
-validate package-index resolution. Report package-index and hosted CI evidence separately, and do
+Core/CLI dependency bounds. Resolve the Core and CLI dependencies together with Pydantic and
+server-host dependencies in a clean environment. Report dependency and hosted CI evidence separately, and do
 not imply that a local build was published.
