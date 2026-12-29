@@ -68,12 +68,8 @@ application installation
     └── optional orbit-testing[test] via orbit-kit[test]
 ```
 
-The package index resolves the declared Orbit dependencies. For local development across sibling
-repositories, editable installs can be used from the workspace root:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-cli -e './orbit-testing[test]' -e './orbit-kit[dev]'
-```
+Development environments provide the declared Orbit dependencies from their configured package
+sources. Applications do not need to manage Core and CLI implementation packages separately.
 
 Add provider packages separately when an example or application needs them.
 
@@ -86,5 +82,4 @@ on supported platforms; verify Gunicorn and `uvicorn-worker` on POSIX; verify th
 native Windows; check that `import orbit` comes from `orbit-core`, and that `orbit --help`
 exposes Core commands with the interactive no-command behavior from `orbit-cli`.
 
-Package metadata checks cannot prove hosted package availability. Record the exact package-index
-versions and commands used for release validation.
+Record the dependency set and commands used for release validation.
