@@ -23,6 +23,8 @@ All notable changes to Orbit Kit are documented here.
 
 ### Clarified
 
+- Orbit AI RAG currently provides document, chunk, embedding, retrieval, and reranking contracts;
+  its end-to-end generation flow is not implemented.
 - Orbit Core remains the framework implementation and owner of the `orbit` Python namespace.
   Orbit Kit coordinates installation and does not replace or duplicate Core.
 
